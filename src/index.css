@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Solo Leveling Dark Fantasy Theme */
+    --background: 240 33% 3%;
+    --foreground: 0 0% 95%;
+    
+    /* Dark cards with subtle glow */
+    --card: 250 35% 7%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 250 35% 8%;
+    --popover-foreground: 0 0% 95%;
+    
+    /* Electric blue primary */
+    --primary: 195 100% 50%;
+    --primary-foreground: 240 33% 3%;
+    
+    /* Dark purple secondary */
+    --secondary: 270 50% 25%;
+    --secondary-foreground: 0 0% 95%;
+    
+    --muted: 250 20% 15%;
+    --muted-foreground: 220 10% 60%;
+    
+    /* Blood red accent */
+    --accent: 350 100% 50%;
+    --accent-foreground: 0 0% 95%;
+    
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 250 20% 18%;
+    --input: 250 20% 12%;
+    --ring: 195 100% 50%;
+    
+    --radius: 0.75rem;
+    
+    /* Level colors */
+    --level-e: 180 20% 40%;
+    --level-d: 200 40% 50%;
+    --level-c: 150 50% 50%;
+    --level-b: 45 80% 50%;
+    --level-a: 25 90% 50%;
+    --level-s: 350 100% 50%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(195 100% 50%), hsl(270 50% 40%));
+    --gradient-level-up: linear-gradient(135deg, hsl(45 90% 50%), hsl(25 100% 60%));
+    --gradient-dark: linear-gradient(180deg, hsl(250 35% 7%), hsl(240 33% 3%));
+    --gradient-glow: radial-gradient(circle, hsl(195 100% 50% / 0.1), transparent 70%);
+    
+    /* Shadows and Effects */
+    --shadow-glow: 0 0 30px hsl(195 100% 50% / 0.3);
+    --shadow-card: 0 10px 40px hsl(240 33% 3% / 0.8);
+    --shadow-level-up: 0 0 60px hsl(45 90% 50% / 0.4);
+    
+    /* Animation Timing */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Same as root since we're dark-only */
+    --background: 240 33% 3%;
+    --foreground: 0 0% 95%;
+    
+    --card: 250 35% 7%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 250 35% 8%;
+    --popover-foreground: 0 0% 95%;
+    
+    --primary: 195 100% 50%;
+    --primary-foreground: 240 33% 3%;
+    
+    --secondary: 270 50% 25%;
+    --secondary-foreground: 0 0% 95%;
+    
+    --muted: 250 20% 15%;
+    --muted-foreground: 220 10% 60%;
+    
+    --accent: 350 100% 50%;
+    --accent-foreground: 0 0% 95%;
+    
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 250 20% 18%;
+    --input: 250 20% 12%;
+    --ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bebas Neue', 'Orbitron', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Custom Utility Classes */
+@layer utilities {
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+  
+  .glow-border {
+    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.3),
+                0 0 20px hsl(var(--primary) / 0.2);
+  }
+  
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  
+  .level-up-glow {
+    animation: levelUpPulse 2s ease-in-out;
+  }
+  
+  @keyframes levelUpPulse {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(45 90% 50% / 0.3);
+      transform: scale(1);
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(45 90% 50% / 0.6);
+      transform: scale(1.05);
+    }
+  }
+  
+  .stat-increase {
+    animation: statBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  @keyframes statBounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+}
